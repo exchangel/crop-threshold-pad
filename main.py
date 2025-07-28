@@ -58,24 +58,35 @@ if uploaded_file is not None:
         # handle special cases for DPI = 1 (metadata says 1 is dpi is 96)
         if dpi == 1:
             dpi = 96
-        st.write(f"Detected DPI: {dpi} (assumed 96 DPI if unknown or invalid)")
+        st.sidebar.write(f"Detected DPI: {dpi} (assumed 96 DPI if unknown or invalid)")
 
         # fallback: If DPI is not 72, assume it's 96
         if dpi != 72:
             dpi = 96
 
-        # display image
-        st.image(original_image, caption="Original Image", use_container_width=True)
+        #manual selection of size
+        if(dpi == 72):
+            a = 0
+
+        if (dpi == 96):
+            a = 1
+
+        dpi = st.sidebar.radio("Manual Select Image Size: 72 DPI (160x128) or 96 DPI (268x212)",
+                                            ("72", "96"), index=a)
+
+
+        # display original image
+        #st.image(original_image, caption="Original Image", use_container_width=True)
 
         # image dimensions
         image_height, image_width = original_image.shape
 
         # crop the image
         st.sidebar.header("Select Cropping Region")
-        x_min = st.sidebar.slider("X Min:", 0, image_width - 1, 0)
-        x_max = st.sidebar.slider("X Max:", 0, image_width - 1, image_width)
-        y_min = st.sidebar.slider("Y Min:", 0, image_height - 1, 0)
-        y_max = st.sidebar.slider("Y Max:", 0, image_height - 1, image_height)
+        x_min = st.sidebar.slider("X Min:", 0, image_width - 1, 0, 1)
+        x_max = st.sidebar.slider("X Max:", 0, image_width - 1, image_width, 1)
+        y_min = st.sidebar.slider("Y Min:", 0, image_height - 1, 0, 1)
+        y_max = st.sidebar.slider("Y Max:", 0, image_height - 1, image_height, 1)
 
         # ensure cropping dimensions
         if x_min >= x_max or y_min >= y_max:
@@ -84,7 +95,7 @@ if uploaded_file is not None:
             cropped_image = original_image[y_min:y_max, x_min:x_max]
             st.image(cropped_image, caption="Cropped Region", use_container_width=True)
 
-            # apply choosen thresholding
+            # apply chosen thresholding
             st.sidebar.header("Thresholding Options")
             threshold_option = st.sidebar.radio("Select Thresholding Method:",
                                                 ("Normal Otsu", "Gaussian-filtered Otsu"))
