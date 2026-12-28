@@ -40,11 +40,11 @@
 
 /* the result keeps its real size and gets an edge, white on a light page is hard to see */
 .stImage img {
-  border: 1px solid #a9b3a2;
+  border: 1px solid #a6b0c2;
 }
 
 @media (prefers-color-scheme: dark) {
   .stDownloadButton button {
-    color: #122018;
+    color: #161d28;
   }
 }

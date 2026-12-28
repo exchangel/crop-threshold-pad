@@ -16,18 +16,18 @@ baseFontSize = 14
 showWidgetBorder = true
 
 [theme.light]
-primaryColor = "#2c6b4a"
-backgroundColor = "#e9ece0"
-secondaryBackgroundColor = "#f7f8f0"
-textColor = "#1e2a22"
-borderColor = "#1e2a22"
+primaryColor = "#405c8f"
+backgroundColor = "#e4ebf7"
+secondaryBackgroundColor = "#f3f7fe"
+textColor = "#202733"
+borderColor = "#202733"
 
 [theme.dark]
-primaryColor = "#8fd0a8"
-backgroundColor = "#161c18"
-secondaryBackgroundColor = "#1e2620"
-textColor = "#e4e9dc"
-borderColor = "#e4e9dc"
+primaryColor = "#9fbff9"
+backgroundColor = "#171a21"
+secondaryBackgroundColor = "#1f242d"
+textColor = "#e0e7f3"
+borderColor = "#e0e7f3"
 
 [[theme.fontFaces]]
 family = "DM Mono"
