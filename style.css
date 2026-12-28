@@ -38,6 +38,16 @@
   font-size: 12px;
 }
 
+/* a bit paler, like the captions */
+.made {
+  margin-top: 40px;
+  font-size: 12px;
+  opacity: 0.75;
+}
+.made a {
+  color: inherit;
+}
+
 /* the result keeps its real size and gets an edge, white on a light page is hard to see */
 .stImage img {
   border: 1px solid #a6b0c2;

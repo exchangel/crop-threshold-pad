@@ -12,18 +12,25 @@ st.set_page_config(page_title="crop + pad", page_icon=str(HERE / "static/icon.pn
 st.html(HERE / "style.css")
 st.html(HERE / "header.html")
 
+
+def stop():
+    """ends the page early, but never without the footer"""
+    st.html(HERE / "footer.html")
+    st.stop()
+
+
 file = st.file_uploader("Picture", type=["tif", "tiff", "png", "jpg", "jpeg"])
 if file is None:
     st.caption(
         "Crop a picture, turn it into black and white and put it on a white page of a fixed size."
     )
-    st.stop()
+    stop()
 
 data = file.getvalue()
 picture = read(data)
 if picture is None:
     st.error("This file could not be read as a picture.")
-    st.stop()
+    stop()
 
 dpi = pick_dpi(Image.open(io.BytesIO(data)).info.get("dpi", (96, 96))[0])
 height, width = picture.shape
@@ -46,7 +53,7 @@ with settings:
 
 if x0 == x1 or y0 == y1:
     st.error("The crop is empty. Move the ends of the sliders apart.")
-    st.stop()
+    stop()
 
 cropped = picture[y0:y1, x0:x1]
 black_white = threshold(cropped, blur)
@@ -65,3 +72,5 @@ with result:
 before, after = st.columns(2, gap="medium")
 before.image(cropped, caption="Cropped", width="stretch")
 after.image(black_white, caption="Black and white", width="stretch")
+
+st.html(HERE / "footer.html")
