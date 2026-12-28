@@ -1,0 +1,45 @@
+[server]
+enableStaticServing = true
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+font = "DM Mono"
+headingFont = "Familjen Grotesk"
+baseRadius = "9px"
+buttonRadius = "9px"
+baseFontSize = 14
+showWidgetBorder = true
+
+[theme.light]
+primaryColor = "#2c6b4a"
+backgroundColor = "#e9ece0"
+secondaryBackgroundColor = "#f7f8f0"
+textColor = "#1e2a22"
+borderColor = "#1e2a22"
+
+[theme.dark]
+primaryColor = "#8fd0a8"
+backgroundColor = "#161c18"
+secondaryBackgroundColor = "#1e2620"
+textColor = "#e4e9dc"
+borderColor = "#e4e9dc"
+
+[[theme.fontFaces]]
+family = "DM Mono"
+url = "app/static/dm-mono-latin-400.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "DM Mono"
+url = "app/static/dm-mono-latin-500.woff2"
+weight = 500
+
+[[theme.fontFaces]]
+family = "Familjen Grotesk"
+url = "app/static/familjen-latin-600.woff2"
+weight = 600

@@ -1,0 +1,50 @@
+/* the top bar my other projects have. colours and fonts are in .streamlit/config.toml. */
+
+.stAppHeader {
+  display: none;
+}
+.stMainBlockContainer {
+  max-width: 760px;
+  padding: 0 16px 48px;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  margin: 0 -16px 8px;
+  padding: 0 16px;
+  border-bottom: 1.5px solid currentColor;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: 600 22px/1.1 'Familjen Grotesk', sans-serif;
+  letter-spacing: -0.02em;
+}
+/* a mask, so the drawing takes the colour of the text */
+.logo::before {
+  content: '';
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  mask: url('app/static/logo.png') center / contain;
+}
+.version {
+  padding: 2px 8px;
+  border: 1.5px solid currentColor;
+  border-radius: 99px;
+  font-size: 12px;
+}
+
+/* the result keeps its real size and gets an edge, white on a light page is hard to see */
+.stImage img {
+  border: 1px solid #a9b3a2;
+}
+
+@media (prefers-color-scheme: dark) {
+  .stDownloadButton button {
+    color: #122018;
+  }
+}
